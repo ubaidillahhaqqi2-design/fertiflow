@@ -46,9 +46,9 @@
 
 .au-step--active,
 .au-step--done {
-  border-color: #18b37a;
-  background: #e9f8f1;
-  color: #0a7b4b;
+  border-color: color-mix(in srgb, var(--brand) 45%, var(--line));
+  background: var(--brand-soft);
+  color: var(--brand-strong);
 }
 
 .au-step--done {
@@ -67,14 +67,14 @@
 }
 
 .au-step--active .au-step-badge {
-  background: #0a7b4b;
-  color: #fff;
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
 .au-step--done .au-step-badge {
-  border: 1.5px solid #18b37a;
-  background: #fff;
-  color: #0a7b4b;
+  border: 1.5px solid var(--brand);
+  background: var(--surface);
+  color: var(--brand-strong);
 }
 
 .au-step--todo .au-step-badge {
@@ -85,10 +85,10 @@
 .au-error {
   margin: 0 0 16px;
   padding: 10px 12px;
-  border: 1px solid #fecaca;
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--line));
   border-radius: 10px;
-  background: #fef2f2;
-  color: #b91c1c;
+  background: var(--danger-soft);
+  color: var(--danger);
   font-size: 13px;
   font-weight: 600;
   line-height: 1.45;
@@ -141,8 +141,8 @@
 
 .au-input:focus,
 .au-textarea:focus {
-  border-color: #12b886;
-  box-shadow: 0 0 0 3px rgba(18, 184, 134, 0.15);
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent);
 }
 
 .au-input:disabled,
@@ -171,7 +171,7 @@
 .au-check input {
   width: 17px;
   height: 17px;
-  accent-color: #0a7b4b;
+  accent-color: var(--brand);
 }
 
 .au-grid-3 {
@@ -185,13 +185,13 @@
 }
 
 .au-input--area {
-  background: #e9f8f1;
-  color: #0a7b4b;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
   font-weight: 600;
 }
 
 .au-input--area::placeholder {
-  color: #0a7b4b;
+  color: var(--brand-strong);
   opacity: 0.65;
 }
 
@@ -203,11 +203,11 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #e7f3ef;
+  background: var(--bg-2);
 }
 
 .au-map:focus-within {
-  outline: 3px solid rgba(18, 184, 134, 0.4);
+  outline: 3px solid color-mix(in srgb, var(--brand) 40%, transparent);
   outline-offset: 2px;
 }
 
@@ -229,9 +229,9 @@
   width: 18px;
   height: 18px;
   margin: 2px;
-  border: 3px solid #ffffff;
+  border: 3px solid #fff;
   border-radius: 50%;
-  background: #d63333;
+  background: var(--danger);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
@@ -328,9 +328,9 @@
 }
 
 .au-btn-primary {
-  border: 1px solid #0a7b4b;
-  background: #0a7b4b;
-  color: #fff;
+  border: 1px solid transparent;
+  background: linear-gradient(120deg, var(--brand), var(--teal));
+  color: var(--on-brand);
 }
 
 .au-btn-primary:hover:not(:disabled) {
@@ -343,8 +343,8 @@
 }
 
 .au-btn-primary--save {
-  border-color: #0d9488;
-  background: #0d9488;
+  border-color: transparent;
+  background: linear-gradient(120deg, var(--brand), var(--teal));
 }
 
 .dialog--add-user .btn:disabled,
@@ -356,40 +356,40 @@
 /* ---------- Dark mode ---------- */
 .app[data-theme="dark"] .au-step--active,
 .app[data-theme="dark"] .au-step--done {
-  border-color: #22c57e;
-  background: #123b2a;
-  color: #4ade9c;
+  border-color: color-mix(in srgb, var(--brand) 45%, var(--line));
+  background: var(--brand-soft);
+  color: var(--brand-strong);
 }
 
 .app[data-theme="dark"] .au-step--active .au-step-badge {
-  background: #22c57e;
-  color: #08130d;
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
 .app[data-theme="dark"] .au-step--done .au-step-badge {
-  border-color: #22c57e;
-  background: #123b2a;
-  color: #4ade9c;
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
 }
 
 .app[data-theme="dark"] .au-error {
-  border-color: #7f1d1d;
-  background: #3a1515;
-  color: #fca5a5;
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--line));
+  background: var(--danger-soft);
+  color: var(--danger);
 }
 
 .app[data-theme="dark"] .au-input--area {
-  background: #123b2a;
-  color: #4ade9c;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
 }
 
 .app[data-theme="dark"] .au-input--area::placeholder {
-  color: #4ade9c;
+  color: var(--brand-strong);
 }
 
 .app[data-theme="dark"] .au-map {
-  border-color: #214a37;
-  background: #0f1e17;
+  border-color: var(--line);
+  background: var(--bg-2);
 }
 
 /* ---------- Responsive ---------- */

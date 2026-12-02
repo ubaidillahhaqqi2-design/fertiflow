@@ -10,34 +10,53 @@
 .app {
   --bg-2: #e6f4ee;
   --teal: #0aa5a5;
-  --brand: var(--green);
-  --brand-strong: var(--green);
-  --brand-soft: var(--green-soft);
+  --brand: #10b981;
+  --brand-strong: #047857;
+  --brand-soft: #d1fae5;
   --surface: var(--card);
-  --edge: color-mix(in srgb, var(--green) 26%, var(--line));
+  --edge: color-mix(in srgb, var(--brand) 28%, var(--line));
   --sh-1: 0 1px 2px rgba(6, 78, 59, 0.08), 0 6px 14px -6px rgba(6, 78, 59, 0.18),
     0 18px 36px -20px rgba(6, 78, 59, 0.28);
   --sh-2: 0 2px 4px rgba(6, 78, 59, 0.1), 0 12px 26px -10px rgba(6, 78, 59, 0.28),
     0 28px 50px -26px rgba(6, 78, 59, 0.38);
   --float-sh: 0 1px 2px rgba(6, 78, 59, 0.06), 0 4px 14px -6px rgba(6, 78, 59, 0.2);
-  --t1: color-mix(in srgb, var(--green) 5%, var(--card));
-  --t2: color-mix(in srgb, var(--green) 10%, var(--card));
-  --t3: color-mix(in srgb, var(--teal) 9%, var(--card));
-  --t4: color-mix(in srgb, var(--green) 16%, var(--card));
+  --t1: color-mix(in srgb, var(--brand) 5%, var(--card));
+  --t2: color-mix(in srgb, var(--brand) 11%, var(--card));
+  --t3: color-mix(in srgb, var(--teal) 10%, var(--card));
+  --t4: color-mix(in srgb, var(--brand) 17%, var(--card));
+  --warn: #ea580c;
+  --warn-soft: #ffedd5;
+  --amber: #f59e0b;
+  --amber-soft: #fef3c7;
+  --violet: #8b5cf6;
+  --sky: #0ea5e9;
+  --sky-soft: #e0f2fe;
+  --scrim: rgba(6, 30, 24, 0.55);
 }
 
 /* ---------- Token tambahan (gelap) ---------- */
 .app[data-theme="dark"] {
-  --bg-2: #07130f;
+  --bg-2: #0f201b;
   --teal: #2dd4bf;
-  --edge: color-mix(in srgb, var(--green) 22%, var(--line));
+  --brand: #34d399;
+  --brand-strong: #6ee7b7;
+  --brand-soft: #123a2e;
+  --edge: color-mix(in srgb, var(--brand) 28%, var(--line));
   --sh-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 18px -8px rgba(0, 0, 0, 0.55);
   --sh-2: 0 2px 4px rgba(0, 0, 0, 0.45), 0 16px 32px -12px rgba(0, 0, 0, 0.7);
   --float-sh: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 14px -6px rgba(0, 0, 0, 0.6);
-  --t1: color-mix(in srgb, var(--green) 7%, var(--card));
-  --t2: color-mix(in srgb, var(--green) 13%, var(--card));
-  --t3: color-mix(in srgb, var(--teal) 11%, var(--card));
-  --t4: color-mix(in srgb, var(--green) 19%, var(--card));
+  --t1: color-mix(in srgb, var(--brand) 5%, var(--card));
+  --t2: color-mix(in srgb, var(--brand) 11%, var(--card));
+  --t3: color-mix(in srgb, var(--teal) 10%, var(--card));
+  --t4: color-mix(in srgb, var(--brand) 17%, var(--card));
+  --warn: #fb923c;
+  --warn-soft: #3a2314;
+  --amber: #fbbf24;
+  --amber-soft: #3a2e10;
+  --violet: #a78bfa;
+  --sky: #0284c7;
+  --sky-soft: #0c2a3a;
+  --scrim: rgba(0, 0, 0, 0.65);
 }
 
 /* ---------- Latar halaman ---------- */
@@ -46,29 +65,34 @@ html {
 }
 
 body {
-  background-color: #dbeae2;
+  background-color: #e6f4ee;
 }
 
 .app {
-  background:
-    radial-gradient(1100px 520px at 88% -8%, color-mix(in srgb, var(--green) 14%, transparent), transparent 62%),
-    radial-gradient(900px 480px at -6% 108%, color-mix(in srgb, var(--teal) 12%, transparent), transparent 60%),
-    linear-gradient(155deg, var(--bg-2) 0%, var(--bg) 48%, color-mix(in srgb, var(--green-soft) 70%, var(--bg)) 100%)
-      fixed;
+  background: linear-gradient(
+      155deg,
+      var(--bg-2) 0%,
+      var(--bg) 48%,
+      color-mix(in srgb, var(--brand-soft) 70%, var(--bg)) 100%
+    )
+    fixed;
   background-color: var(--bg-2);
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .app[data-theme="dark"] {
-  background:
-    radial-gradient(1100px 520px at 88% -8%, color-mix(in srgb, var(--green) 12%, transparent), transparent 62%),
-    radial-gradient(900px 480px at -6% 108%, color-mix(in srgb, var(--teal) 10%, transparent), transparent 60%),
-    linear-gradient(155deg, var(--bg-2) 0%, var(--bg) 52%, #0d2019 100%) fixed;
+  background: linear-gradient(
+      155deg,
+      var(--bg-2) 0%,
+      var(--bg) 48%,
+      color-mix(in srgb, var(--brand-soft) 70%, var(--bg)) 100%
+    )
+    fixed;
   background-color: var(--bg-2);
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--green) 30%, transparent);
+  background: color-mix(in srgb, var(--brand) 30%, transparent);
   color: var(--ink);
 }
 
@@ -89,7 +113,7 @@ body {
     border: 1px solid var(--edge);
     border-right: 1px solid var(--edge);
     border-radius: 22px;
-    background: color-mix(in srgb, var(--sidebar) 78%, var(--green-soft));
+    background: color-mix(in srgb, var(--sidebar) 78%, var(--brand-soft));
     box-shadow: var(--float-sh);
     backdrop-filter: blur(8px);
   }
@@ -173,7 +197,7 @@ body {
   width: 3px;
   height: 18px;
   border-radius: 99px;
-  background: linear-gradient(180deg, var(--green), var(--teal));
+  background: linear-gradient(180deg, var(--brand), var(--teal));
   opacity: 0;
   transform: translateY(-50%) scaleY(0.3);
   transition: opacity 0.2s ease, transform 0.2s ease;
@@ -184,8 +208,8 @@ body {
 }
 
 .nav-item.is-active {
-  background: linear-gradient(100deg, var(--green-soft), color-mix(in srgb, var(--green-soft) 45%, transparent));
-  color: var(--green);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
   box-shadow: var(--sh-1);
 }
 
@@ -221,8 +245,8 @@ body {
 }
 
 .foot-dot {
-  background: var(--green);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 55%, transparent);
+  background: var(--amber);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--amber) 55%, transparent);
   animation: ff-pulse-dot 2.4s ease-out infinite;
 }
 
@@ -295,8 +319,8 @@ body {
   width: 58px;
   height: 4px;
   border-radius: 99px;
-  background: linear-gradient(90deg, var(--green), var(--teal));
-  box-shadow: 0 4px 10px -4px var(--green);
+  background: linear-gradient(90deg, var(--brand), var(--teal));
+  box-shadow: 0 4px 10px -4px var(--brand);
   animation: ff-grow-x 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   transform-origin: left;
 }
@@ -329,7 +353,7 @@ body {
   height: auto;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(90deg, var(--green), var(--teal));
+  background: linear-gradient(90deg, var(--brand), var(--teal));
   opacity: 0.9;
   -webkit-mask: linear-gradient(#000 0 4px, transparent 4px);
   mask: linear-gradient(#000 0 4px, transparent 4px);
@@ -367,7 +391,7 @@ body {
 }
 
 .stats > .card:nth-child(1)::before {
-  background: var(--green);
+  background: var(--brand);
 }
 
 .stats > .card:nth-child(2)::before {
@@ -375,32 +399,32 @@ body {
 }
 
 .stats > .card:nth-child(3)::before {
-  background: linear-gradient(90deg, var(--green), var(--teal));
+  background: linear-gradient(90deg, var(--brand), var(--teal));
 }
 
 .stats > .card:nth-child(4)::before {
-  background: linear-gradient(90deg, var(--teal), var(--green));
+  background: linear-gradient(90deg, var(--teal), var(--brand));
 }
 
 /* Kartu Data Scanning Model: 4 warna aksen sesuai admin.css */
 .scan-kpi-grid > .stat:nth-child(1) {
   --kc: #000000;
-  background: linear-gradient(150deg, color-mix(in srgb, #059669 12%, var(--card)), var(--card) 78%);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--brand) 18%, var(--card)), var(--card) 78%);
 }
 .scan-kpi-grid > .stat:nth-child(2) {
   --kc: #000000;
-  background: linear-gradient(150deg, color-mix(in srgb, #059669 12%, var(--card)), var(--card) 78%);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--brand) 12%, var(--card)), var(--card) 78%);
 }
 .scan-kpi-grid > .stat:nth-child(3) {
   --kc: #000000;
-  background: linear-gradient(150deg, color-mix(in srgb, #059669 12%, var(--card)), var(--card) 78%);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--brand) 12%, var(--card)), var(--card) 78%);
 }
 .scan-kpi-grid > .stat:nth-child(4) {
   --kc: #000000;
-  background: linear-gradient(150deg, color-mix(in srgb, #059669 12%, var(--card)), var(--card) 78%);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--brand) 12%, var(--card)), var(--card) 78%);
 }
 .scan-kpi-grid > .stat::before {
-  background: var(--kc);
+  background: linear-gradient(90deg, var(--brand), var(--teal));
   opacity: 1;
 }
 .scan-kpi-grid > .stat .stat-value {
@@ -439,7 +463,7 @@ body {
 
 .panel-title,
 .card-h h3 {
-  color: color-mix(in srgb, var(--green) 82%, var(--ink));
+  color: color-mix(in srgb, var(--brand-strong) 82%, var(--ink));
 }
 
 /* ---------- KPI ---------- */
@@ -458,7 +482,7 @@ body {
   width: 44px;
   height: 44px;
   border-radius: 14px;
-  --kc: var(--green);
+  --kc: var(--brand);
   background: linear-gradient(135deg, var(--kc), color-mix(in srgb, var(--kc) 62%, #fff));
   color: #fff;
   box-shadow: 0 8px 16px -6px var(--kc);
@@ -466,117 +490,117 @@ body {
 }
 
 .stat--sky {
-  --kc: #0ea5e9;
+  --kc: var(--sky);
 }
 
 .stat--green {
-  --kc: #10b981;
+  --kc: var(--brand);
 }
 
 .stat--red {
-  --kc: #dc2626;
+  --kc: var(--danger);
 }
 
 .stat--soil {
-  --kc: #b45309;
+  --kc: var(--amber);
 }
 
 .stat--temp {
-  --kc: #ea580c;
+  --kc: var(--warn);
 }
 
 .stat--hum {
-  --kc: #0284c7;
+  --kc: var(--sky);
 }
 
 .stat--sky .stat-icon {
-  background: linear-gradient(135deg, #0ea5e9, #7dd3fc);
+  background: linear-gradient(135deg, var(--sky), color-mix(in srgb, var(--sky) 45%, #fff));
   color: #fff;
-  box-shadow: 0 8px 16px -6px #0ea5e9;
+  box-shadow: 0 8px 16px -6px var(--sky);
 }
 
 .stat--green .stat-icon {
-  background: linear-gradient(135deg, #10b981, #6ee7b7);
+  background: linear-gradient(135deg, var(--brand), color-mix(in srgb, var(--brand) 55%, #fff));
   color: #fff;
-  box-shadow: 0 8px 16px -6px #10b981;
+  box-shadow: 0 8px 16px -6px var(--brand);
 }
 
 .stat--red .stat-icon {
-  background: linear-gradient(135deg, #dc2626, #fca5a5);
+  background: linear-gradient(135deg, var(--danger), color-mix(in srgb, var(--danger) 55%, #fff));
   color: #fff;
-  box-shadow: 0 8px 16px -6px #dc2626;
+  box-shadow: 0 8px 16px -6px var(--danger);
 }
 
 .stat--soil .stat-icon {
-  background: linear-gradient(135deg, #d97706, #fbbf24);
+  background: linear-gradient(135deg, var(--amber), var(--amber));
   color: #fff;
-  box-shadow: 0 8px 16px -6px #b45309;
+  box-shadow: 0 8px 16px -6px var(--amber);
 }
 
 .stat--temp .stat-icon {
-  background: linear-gradient(135deg, #f97316, #fdba74);
+  background: linear-gradient(135deg, var(--warn), color-mix(in srgb, var(--warn) 55%, #fff));
   color: #fff;
-  box-shadow: 0 8px 16px -6px #ea580c;
+  box-shadow: 0 8px 16px -6px var(--warn);
 }
 
 .stat--hum .stat-icon {
-  background: linear-gradient(135deg, #0ea5e9, #7dd3fc);
+  background: linear-gradient(135deg, var(--sky), color-mix(in srgb, var(--sky) 45%, #fff));
   color: #fff;
-  box-shadow: 0 8px 16px -6px #0284c7;
+  box-shadow: 0 8px 16px -6px var(--sky);
 }
 
 .ff-sensor-stats .stat--soil {
-  background: linear-gradient(150deg, color-mix(in srgb, #d97706 14%, var(--card)), var(--card) 78%);
-  border-color: color-mix(in srgb, #b45309 22%, var(--line));
+  background: linear-gradient(150deg, color-mix(in srgb, var(--amber) 14%, var(--card)), var(--card) 78%);
+  border-color: color-mix(in srgb, var(--amber) 22%, var(--line));
 }
 .ff-sensor-stats .stat--temp {
-  background: linear-gradient(150deg, color-mix(in srgb, #f97316 13%, var(--card)), var(--card) 78%);
-  border-color: color-mix(in srgb, #ea580c 22%, var(--line));
+  background: linear-gradient(150deg, color-mix(in srgb, var(--warn) 13%, var(--card)), var(--card) 78%);
+  border-color: color-mix(in srgb, var(--warn) 22%, var(--line));
 }
 .ff-sensor-stats .stat--hum {
-  background: linear-gradient(150deg, color-mix(in srgb, #0ea5e9 13%, var(--card)), var(--card) 78%);
-  border-color: color-mix(in srgb, #0284c7 22%, var(--line));
+  background: linear-gradient(150deg, color-mix(in srgb, var(--sky) 13%, var(--card)), var(--card) 78%);
+  border-color: color-mix(in srgb, var(--sky) 22%, var(--line));
 }
-.ff-sensor-stats .stat--soil::before { background: #b45309; opacity: 1; }
-.ff-sensor-stats .stat--temp::before { background: #ea580c; opacity: 1; }
-.ff-sensor-stats .stat--hum::before { background: #0284c7; opacity: 1; }
-.ff-sensor-stats .stat--soil .stat-value { color: #b45309; }
-.ff-sensor-stats .stat--temp .stat-value { color: #ea580c; }
-.ff-sensor-stats .stat--hum .stat-value { color: #0284c7; }
-.app[data-theme="dark"] .ff-sensor-stats .stat--soil .stat-value { color: #fbbf24; }
-.app[data-theme="dark"] .ff-sensor-stats .stat--temp .stat-value { color: #fdba74; }
-.app[data-theme="dark"] .ff-sensor-stats .stat--hum .stat-value { color: #7dd3fc; }
+.ff-sensor-stats .stat--soil::before { background: var(--amber); opacity: 1; }
+.ff-sensor-stats .stat--temp::before { background: var(--warn); opacity: 1; }
+.ff-sensor-stats .stat--hum::before { background: var(--sky); opacity: 1; }
+.ff-sensor-stats .stat--soil .stat-value { color: var(--amber); }
+.ff-sensor-stats .stat--temp .stat-value { color: var(--warn); }
+.ff-sensor-stats .stat--hum .stat-value { color: var(--sky); }
+.app[data-theme="dark"] .ff-sensor-stats .stat--soil .stat-value { color: var(--amber); }
+.app[data-theme="dark"] .ff-sensor-stats .stat--temp .stat-value { color: color-mix(in srgb, var(--warn) 55%, #fff); }
+.app[data-theme="dark"] .ff-sensor-stats .stat--hum .stat-value { color: color-mix(in srgb, var(--sky) 45%, #fff); }
 
 .app[data-theme="dark"] .stat--sky .stat-icon {
-  background: linear-gradient(135deg, #0ea5e9, #7dd3fc);
+  background: linear-gradient(135deg, var(--sky), color-mix(in srgb, var(--sky) 45%, #fff));
   color: #fff;
   box-shadow: 0 8px 16px -6px rgba(14, 165, 233, 0.7);
 }
 
 .app[data-theme="dark"] .stat--green .stat-icon {
-  background: linear-gradient(135deg, #10b981, #6ee7b7);
-  color: #062a1d;
+  background: linear-gradient(135deg, var(--brand), color-mix(in srgb, var(--brand) 55%, #fff));
+  color: var(--on-brand);
   box-shadow: 0 8px 16px -6px rgba(16, 185, 129, 0.7);
 }
 
 .app[data-theme="dark"] .stat--red .stat-icon {
-  background: linear-gradient(135deg, #dc2626, #fca5a5);
+  background: linear-gradient(135deg, var(--danger), color-mix(in srgb, var(--danger) 55%, #fff));
   color: #fff;
   box-shadow: 0 8px 16px -6px rgba(220, 38, 38, 0.7);
 }
 
 .app[data-theme="dark"] .stat--soil .stat-icon {
-  background: linear-gradient(135deg, #d97706, #fbbf24);
+  background: linear-gradient(135deg, var(--amber), var(--amber));
   color: #fff;
   box-shadow: 0 8px 16px -6px rgba(180, 83, 9, 0.7);
 }
 .app[data-theme="dark"] .stat--temp .stat-icon {
-  background: linear-gradient(135deg, #f97316, #fdba74);
+  background: linear-gradient(135deg, var(--warn), color-mix(in srgb, var(--warn) 55%, #fff));
   color: #fff;
   box-shadow: 0 8px 16px -6px rgba(234, 88, 12, 0.7);
 }
 .app[data-theme="dark"] .stat--hum .stat-icon {
-  background: linear-gradient(135deg, #0ea5e9, #7dd3fc);
+  background: linear-gradient(135deg, var(--sky), color-mix(in srgb, var(--sky) 45%, #fff));
   color: #fff;
   box-shadow: 0 8px 16px -6px rgba(2, 132, 199, 0.7);
 }
@@ -586,8 +610,9 @@ body {
 }
 
 .stat:active {
-  box-shadow: 0 2px 4px rgba(5, 150, 105, 0.16), 0 16px 32px -10px rgba(5, 150, 105, 0.55),
-    0 0 0 3px rgba(16, 185, 129, 0.18);
+  box-shadow: 0 2px 4px color-mix(in srgb, var(--brand) 16%, transparent),
+    0 16px 32px -10px color-mix(in srgb, var(--brand) 55%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent);
 }
 
 .stat-value {
@@ -620,7 +645,7 @@ body {
 .pg-filter button:hover,
 .segmented button:hover,
 .ff-seg-btn:hover {
-  color: var(--green);
+  color: var(--brand-strong);
 }
 
 .pg-filter button.is-active,
@@ -629,26 +654,41 @@ body {
   box-shadow: 0 2px 6px -2px rgba(6, 78, 59, 0.25);
 }
 
+/* Tombol filter yang menyala: gradien hijau tua -> teal */
+.pg-filter button.is-active,
+.segmented button.is-active,
+.ff-seg-btn.active {
+  background: linear-gradient(135deg, var(--brand) 0%, var(--teal) 100%);
+  color: #fff;
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--brand) 70%, transparent);
+}
+
+.pg-filter button.is-active:hover,
+.segmented button.is-active:hover,
+.ff-seg-btn.active:hover {
+  color: #fff;
+}
+
 /* ---------- Tabel ---------- */
 .table tbody tr {
   transition: background 0.14s ease, box-shadow 0.14s ease;
 }
 
 .table tbody tr:hover {
-  background: color-mix(in srgb, var(--green) 6%, var(--card));
+  background: color-mix(in srgb, var(--brand) 6%, var(--card));
 }
 
 .table tbody tr:hover td:first-child {
-  box-shadow: inset 3px 0 0 var(--green);
+  box-shadow: inset 3px 0 0 var(--brand);
 }
 
 .table tbody tr:focus-visible {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--brand);
   outline-offset: -2px;
 }
 
 .table th {
-  background: color-mix(in srgb, var(--card) 92%, var(--green-soft));
+  background: color-mix(in srgb, var(--card) 92%, var(--brand-soft));
 }
 
 /* ---------- Pil status ---------- */
@@ -688,7 +728,7 @@ body {
 .btn-danger:hover,
 .sm-btn-primary:hover,
 .btn-submit:hover {
-  box-shadow: 0 10px 20px -10px color-mix(in srgb, var(--green) 70%, #000);
+  box-shadow: 0 10px 20px -10px color-mix(in srgb, var(--brand) 70%, #000);
 }
 
 .icon-btn,
@@ -722,14 +762,14 @@ body {
 }
 
 .switch.is-on {
-  background: linear-gradient(100deg, #10b981, #0d9488);
+  background: linear-gradient(100deg, var(--brand), var(--teal));
   box-shadow: 0 4px 12px -4px rgba(16, 185, 129, 0.65);
 }
 
 /* ---------- Dialog & scrim ---------- */
 .backdrop,
 .sm-scrim {
-  background: rgba(8, 28, 20, 0.46);
+  background: var(--scrim);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
   animation: ff-fade-in 0.18s ease both;
@@ -799,19 +839,19 @@ body {
 }
 
 .scan-box--issue {
-  background: linear-gradient(150deg, color-mix(in srgb, #f97316 10%, var(--card)), var(--card) 80%);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--warn) 10%, var(--card)), var(--card) 80%);
 }
 
 .scan-box--healthy {
-  background: linear-gradient(150deg, color-mix(in srgb, #10b981 10%, var(--card)), var(--card) 80%);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--brand) 10%, var(--card)), var(--card) 80%);
 }
 
 .app[data-theme="dark"] .scan-box--issue {
-  background: linear-gradient(150deg, rgba(234, 88, 12, 0.16), rgba(234, 88, 12, 0.06));
+  background: linear-gradient(150deg, color-mix(in srgb, var(--warn) 16%, transparent), color-mix(in srgb, var(--warn) 6%, transparent));
 }
 
 .app[data-theme="dark"] .scan-box--healthy {
-  background: linear-gradient(150deg, rgba(16, 185, 129, 0.16), rgba(16, 185, 129, 0.06));
+  background: linear-gradient(150deg, color-mix(in srgb, var(--brand) 16%, transparent), color-mix(in srgb, var(--brand) 6%, transparent));
 }
 
 .scan-stacked-issue,
@@ -845,7 +885,7 @@ body {
 
 .rp-retention,
 .hist-note {
-  box-shadow: 0 6px 16px -12px rgba(180, 83, 9, 0.55);
+  box-shadow: 0 6px 16px -12px color-mix(in srgb, var(--amber) 55%, transparent);
 }
 
 /* ---------- Tambah pengguna ---------- */
@@ -867,13 +907,22 @@ body {
 .au-textarea:focus,
 .field-input:focus,
 .sm-reply-form textarea:focus {
-  box-shadow: 0 0 0 4px rgba(18, 184, 134, 0.16);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent);
 }
 
 .au-summary,
 .au-toggle-card,
 .facts {
   box-shadow: 0 1px 2px rgba(6, 78, 59, 0.05);
+}
+
+/* Card di dalam dialog (detail pengguna & tambah pengguna) */
+.ud-info,
+.ud-map-card,
+.au-toggle-card,
+.au-summary {
+  box-shadow: 0 10px 24px -16px rgba(6, 78, 59, 0.38),
+    0 2px 6px -4px rgba(6, 78, 59, 0.12);
 }
 
 .au-map {
@@ -890,7 +939,7 @@ body {
   position: absolute;
   inset: -4px;
   border-radius: 50%;
-  border: 2px solid rgba(214, 51, 51, 0.55);
+  border: 2px solid color-mix(in srgb, var(--danger) 55%, transparent);
   animation: ff-ping 1.8s ease-out infinite;
 }
 
@@ -899,9 +948,9 @@ body {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(900px 500px at 12% 0%, color-mix(in srgb, #10b981 22%, transparent), transparent 60%),
-    radial-gradient(800px 520px at 100% 100%, color-mix(in srgb, #0aa5a5 20%, transparent), transparent 62%),
-    linear-gradient(155deg, #e6f4ee 0%, #dbeae2 50%, #cfeade 100%);
+    radial-gradient(900px 500px at 12% 0%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 60%),
+    radial-gradient(800px 520px at 100% 100%, color-mix(in srgb, var(--teal) 20%, transparent), transparent 62%),
+    linear-gradient(155deg, var(--bg-2) 0%, var(--bg) 48%, color-mix(in srgb, var(--brand-soft) 70%, var(--bg)) 100%);
 }
 
 .login-page::before,
@@ -919,14 +968,14 @@ body {
 .login-page::before {
   top: -140px;
   right: -80px;
-  background: rgba(16, 185, 129, 0.5);
+  background: color-mix(in srgb, var(--brand) 50%, transparent);
   animation: ff-float 13s ease-in-out infinite alternate;
 }
 
 .login-page::after {
   bottom: -160px;
   left: -100px;
-  background: rgba(10, 165, 165, 0.42);
+  background: color-mix(in srgb, var(--teal) 42%, transparent);
   animation: ff-float 16s ease-in-out infinite alternate-reverse;
 }
 
@@ -938,7 +987,7 @@ body {
 
 .login-card {
   position: relative;
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--line);
   box-shadow: 0 2px 4px rgba(6, 78, 59, 0.06), 0 24px 60px -24px rgba(6, 78, 59, 0.45);
   overflow: hidden;
   transition: box-shadow 0.25s ease, transform 0.25s ease;
@@ -951,7 +1000,7 @@ body {
   right: 0;
   top: 0;
   height: 4px;
-  background: linear-gradient(90deg, #10b981, #0aa5a5);
+  background: linear-gradient(90deg, var(--brand), var(--teal));
 }
 
 .login-card:hover {
@@ -1008,7 +1057,7 @@ body {
 .dialog,
 .table-wrap {
   scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--green) 35%, var(--line)) transparent;
+  scrollbar-color: color-mix(in srgb, var(--brand) 35%, var(--line)) transparent;
 }
 
 .main::-webkit-scrollbar,
@@ -1025,7 +1074,7 @@ body {
 .table-wrap::-webkit-scrollbar-thumb {
   border: 3px solid transparent;
   border-radius: 99px;
-  background: color-mix(in srgb, var(--green) 35%, var(--line));
+  background: color-mix(in srgb, var(--brand) 35%, var(--line));
   background-clip: content-box;
 }
 

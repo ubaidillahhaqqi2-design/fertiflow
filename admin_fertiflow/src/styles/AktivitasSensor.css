@@ -55,9 +55,9 @@
 }
 
 .ff-seg-btn.active {
-  background: var(--card);
-  color: var(--green);
-  box-shadow: 0 1px 2px rgba(11, 46, 34, 0.08);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  box-shadow: 0 1px 2px rgba(6, 78, 59, 0.08);
 }
 
 /* 5 kartu metrik di dalam dialog */
@@ -76,7 +76,7 @@
   flex-direction: column;
   justify-content: space-between;
   min-height: 82px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--card) 94%, var(--green-soft)), var(--card));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--card) 94%, var(--brand-soft)), var(--card));
 }
 
 .ff-metric-box-label {
@@ -123,15 +123,15 @@
 }
 
 .ff-dot-green {
-  background: #10b981;
+  background: var(--brand);
 }
 
 .ff-dot-orange {
-  background: #f97316;
+  background: var(--warn);
 }
 
 .ff-dot-blue {
-  background: #0ea5e9;
+  background: var(--sky);
 }
 
 /* Grafik SVG & tooltip */

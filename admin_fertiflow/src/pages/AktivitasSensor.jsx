@@ -3,6 +3,14 @@ import AdminLayout from "./AdminLayout";
 import { apiFetch } from "../lib/api";
 import "../styles/Pengguna.css";
 import "../styles/AktivitasSensor.css";
+import {
+  DownloadIcon,
+  SearchIcon,
+  CloseIcon,
+  IconSoil,
+  IconTemp,
+  IconHum,
+} from "../components/Icons.jsx";
 
 const DEVICES_DATA = [
   {
@@ -274,49 +282,6 @@ const DEVICES_DATA = [
 
 const csvCell = (value) => `"${String(value ?? "").replace(/"/g, '""')}"`;
 
-const DownloadIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-    <polyline points="7 10 12 15 17 10" />
-    <line x1="12" y1="15" x2="12" y2="3" />
-  </svg>
-);
-
-const SearchIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="11" cy="11" r="8" />
-    <line x1="21" y1="21" x2="16.65" y2="16.65" />
-  </svg>
-);
-
-const CloseIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <line x1="18" y1="6" x2="6" y2="18" />
-    <line x1="6" y1="6" x2="18" y2="18" />
-  </svg>
-);
-
-const IconSoil = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M12 2v6" />
-    <path d="M8 6c0 2.2 1.8 4 4 4s4-1.8 4-4" />
-    <path d="M3 22h18" />
-    <path d="M5 18c1.5-2 3.5-3 7-3s5.5 1 7 3" />
-  </svg>
-);
-
-const IconTemp = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0Z" />
-  </svg>
-);
-
-const IconHum = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M12 2.5C12 2.5 5 10 5 15a7 7 0 1 0 14 0c0-5-7-12.5-7-12.5Z" />
-  </svg>
-);
-
 /* Komponen Grafik SVG Interaktif di dalam Modal */
 function SensorChart({ data, timeframe }) {
   const [hoveredIdx, setHoveredIdx] = useState(null);
@@ -405,9 +370,9 @@ function SensorChart({ data, timeframe }) {
         )}
 
         {/* Kurva Data */}
-        <path d={buildPath("hum")} fill="none" stroke="#0EA5E9" strokeWidth="2.2" strokeLinejoin="round" />
-        <path d={buildPath("soil")} fill="none" stroke="#10B981" strokeWidth="2.2" strokeLinejoin="round" />
-        <path d={buildPath("temp")} fill="none" stroke="#F97316" strokeWidth="2.2" strokeLinejoin="round" />
+        <path d={buildPath("hum")} fill="none" stroke="var(--sky)" strokeWidth="2.2" strokeLinejoin="round" />
+        <path d={buildPath("soil")} fill="none" stroke="var(--brand)" strokeWidth="2.2" strokeLinejoin="round" />
+        <path d={buildPath("temp")} fill="none" stroke="var(--warn)" strokeWidth="2.2" strokeLinejoin="round" />
 
         {/* Titik pada setiap data */}
         {data.map((item, idx) => {
@@ -423,8 +388,8 @@ function SensorChart({ data, timeframe }) {
                 cx={cx}
                 cy={getY(item.hum)}
                 r={radius}
-                fill={isLast || isHovered ? "#0EA5E9" : "#FFFFFF"}
-                stroke="#0EA5E9"
+                fill={isLast || isHovered ? "var(--sky)" : "var(--surface)"}
+                stroke="var(--sky)"
                 strokeWidth="2"
               />
               {/* Titik Suhu Udara (Oranye) */}
@@ -432,8 +397,8 @@ function SensorChart({ data, timeframe }) {
                 cx={cx}
                 cy={getY(item.temp)}
                 r={radius}
-                fill={isLast || isHovered ? "#F97316" : "#FFFFFF"}
-                stroke="#F97316"
+                fill={isLast || isHovered ? "var(--warn)" : "var(--surface)"}
+                stroke="var(--warn)"
                 strokeWidth="2"
               />
               {/* Titik Kelembapan Tanah (Hijau) */}
@@ -441,8 +406,8 @@ function SensorChart({ data, timeframe }) {
                 cx={cx}
                 cy={getY(item.soil)}
                 r={radius}
-                fill={isLast || isHovered ? "#10B981" : "#FFFFFF"}
-                stroke="#10B981"
+                fill={isLast || isHovered ? "var(--brand)" : "var(--surface)"}
+                stroke="var(--brand)"
                 strokeWidth="2"
               />
               {/* Area tangkap interaksi kursor/sentuhan */}

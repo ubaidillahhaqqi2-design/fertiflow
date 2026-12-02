@@ -1,16 +1,20 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
 
 :root {
-  --bg: #dbeae2;
+  --bg: #f3f9f6;
+  --bg-2: #e6f4ee;
   --card: #ffffff;
-  --ink: #0b2e22;
-  --muted: #5b7168;
-  --green: #0a7a4c;
-  --green-soft: #d3f5e2;
-  --input-bg: #f3f8f5;
-  --input-border: #dfeae4;
-  --grad-from: #12b886;
-  --grad-to: #08a3a3;
+  --ink: #0f2a22;
+  --muted: #587067;
+  --green: #047857;
+  --green-soft: #d1fae5;
+  --line: #d9ebe3;
+  --input-bg: #f3f9f6;
+  --input-border: #d9ebe3;
+  --grad-from: #10b981;
+  --grad-to: #0aa5a5;
+  --danger: #dc2626;
+  --on-brand: #ffffff;
 }
 
 * {
@@ -60,7 +64,7 @@ body {
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.5px;
-  color: #0b2e22;
+  color: var(--ink);
 }
 
 .login-subtitle {
@@ -104,19 +108,19 @@ body {
 }
 
 .field-input::placeholder {
-  color: #6d7f77;
+  color: var(--muted);
 }
 
 .field-input:focus {
   border-color: var(--grad-from);
-  box-shadow: 0 0 0 3px rgba(18, 184, 134, 0.18);
-  background: #fff;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--grad-from) 18%, transparent);
+  background: var(--card);
 }
 
 .field-error {
   margin: 12px 2px 0;
   font-size: 13px;
-  color: #e11d1d;
+  color: var(--danger);
 }
 
 /* ---------- Button ---------- */
@@ -144,7 +148,7 @@ body {
 }
 
 .btn-submit:focus-visible {
-  outline: 3px solid rgba(18, 184, 134, 0.4);
+  outline: 3px solid color-mix(in srgb, var(--grad-from) 40%, transparent);
   outline-offset: 2px;
 }
 

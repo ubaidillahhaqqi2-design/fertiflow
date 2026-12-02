@@ -3,6 +3,12 @@ import AdminLayout from "./AdminLayout";
 import { apiFetch } from "../lib/api";
 import "../styles/Pengguna.css";
 import "../styles/RiwayatPengguna.css";
+import {
+  IconRestore,
+  IconTrash,
+  IconClockWarning,
+  IconClose,
+} from "../components/Icons.jsx";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 
@@ -41,54 +47,6 @@ const autoDeleteLabel = (daysLeft, autoDeleteAt) => {
   if (days === 1) return "besok";
   return `dalam ${days} hari`;
 };
-
-/* ------------------------------------------------------------------ */
-/*  Ikon                                                               */
-/* ------------------------------------------------------------------ */
-const Svg = ({ children, size = 18 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    {children}
-  </svg>
-);
-
-const IconRestore = () => (
-  <Svg size={16}>
-    <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5" />
-    <path d="M3.5 3.5v5h5" />
-  </Svg>
-);
-
-const IconTrash = () => (
-  <Svg size={16}>
-    <path d="M4 7h16M10 11v6M14 11v6" />
-    <path d="M6 7l1 12.2a1.8 1.8 0 0 0 1.8 1.6h6.4a1.8 1.8 0 0 0 1.8-1.6L18 7" />
-    <path d="M9 7V4.5h6V7" />
-  </Svg>
-);
-
-const IconClockWarning = () => (
-  <Svg size={18}>
-    <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5" />
-    <path d="M3.5 3.5v5h5" />
-    <path d="M12 7.5V12l3 2" />
-  </Svg>
-);
-
-const IconClose = () => (
-  <Svg size={20}>
-    <path d="M6 6l12 12M18 6L6 18" />
-  </Svg>
-);
 
 function Dialog({ label, titleId, onClose, children }) {
   useEffect(() => {

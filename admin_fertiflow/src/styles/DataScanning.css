@@ -111,23 +111,23 @@
 }
 
 .scan-box--issue {
-  background: #fdf3eb;
-  border-color: #f7d7be;
+  background: var(--warn-soft);
+  border-color: color-mix(in srgb, var(--warn) 35%, var(--line));
 }
 
 .scan-box--healthy {
-  background: #eaf8f1;
-  border-color: #bce8d2;
+  background: var(--brand-soft);
+  border-color: color-mix(in srgb, var(--brand) 35%, var(--line));
 }
 
 .app[data-theme="dark"] .scan-box--issue {
-  background: rgba(234, 88, 12, 0.12);
-  border-color: rgba(234, 88, 12, 0.32);
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+  border-color: color-mix(in srgb, var(--warn) 32%, transparent);
 }
 
 .app[data-theme="dark"] .scan-box--healthy {
-  background: rgba(16, 185, 129, 0.12);
-  border-color: rgba(16, 185, 129, 0.32);
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+  border-color: color-mix(in srgb, var(--brand) 32%, transparent);
 }
 
 .scan-box-label {
@@ -154,11 +154,11 @@
 }
 
 .scan-issue {
-  color: #ea580c;
+  color: var(--warn);
 }
 
 .scan-healthy {
-  color: var(--green);
+  color: var(--brand-strong);
 }
 
 .scan-box-pct {
@@ -178,13 +178,13 @@
 
 .scan-stacked-issue {
   height: 100%;
-  background: #ea580c;
+  background: var(--warn);
   transition: width 0.3s ease;
 }
 
 .scan-stacked-healthy {
   height: 100%;
-  background: #10b981;
+  background: var(--brand);
   transition: width 0.3s ease;
 }
 
@@ -226,11 +226,11 @@
 }
 
 .scan-breakdown-fill--issue {
-  background: #ea580c;
+  background: var(--warn);
 }
 
 .scan-breakdown-fill--healthy {
-  background: #10b981;
+  background: var(--brand);
 }
 
 .scan-breakdown-count {
@@ -306,12 +306,12 @@
 
 /* Warna pill kondisi menyesuaikan desain halaman scanning */
 .scan-table .pill--off {
-  background: #feecdc;
-  color: #c2410c;
+  background: var(--warn-soft);
+  color: var(--warn);
 }
 
 .scan-table .pill--off .pill-dot {
-  background: #ea580c;
+  background: var(--warn);
 }
 
 /* ---------- Modal hapus ---------- */

@@ -4,6 +4,14 @@ import AddUserButton from "../components/AddUserButton";
 import AddUserDialog from "../components/AddUserDialog";
 import { apiFetch } from "../lib/api";
 import "../styles/Pengguna.css";
+import {
+  IconSearch,
+  IconEye,
+  IconTrash,
+  IconClose,
+  PinIcon,
+  ExtIcon,
+} from "../components/Icons.jsx";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 const toDate = (value) => {
@@ -41,49 +49,6 @@ const fmtArea = (value) =>
 
 const mapsUrl = (latitude, longitude) =>
   `https://www.google.com/maps?q=${encodeURIComponent(`${latitude},${longitude}`)}`;
-
-/* ------------------------------------------------------------------ */
-/*  Ikon                                                               */
-/* ------------------------------------------------------------------ */
-const Svg = ({ children, size = 18 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    {children}
-  </svg>
-);
-const IconSearch = () => (
-  <Svg size={20}>
-    <circle cx="11" cy="11" r="6.5" />
-    <path d="M20 20l-4-4" />
-  </Svg>
-);
-const IconEye = () => (
-  <Svg>
-    <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" />
-    <circle cx="12" cy="12" r="2.8" />
-  </Svg>
-);
-const IconTrash = ({ size }) => (
-  <Svg size={size}>
-    <path d="M4 7h16M10 11v6M14 11v6" />
-    <path d="M6 7l1 12.2a1.8 1.8 0 0 0 1.8 1.6h6.4a1.8 1.8 0 0 0 1.8-1.6L18 7" />
-    <path d="M9 7V4.5h6V7" />
-  </Svg>
-);
-const IconClose = () => (
-  <Svg size={20}>
-    <path d="M6 6l12 12M18 6L6 18" />
-  </Svg>
-);
 
 /* ------------------------------------------------------------------ */
 /*  Komponen kecil                                                     */
@@ -505,18 +470,18 @@ export default function Pengguna({ onNavigate, onLogout }) {
                   aria-label={`Buka titik lahan ${detailUser.name} di Google Maps`}
                 >
                   <span className="ud-map-pin" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <PinIcon />
                   </span>
                   <span className="ud-map-gps">{`${detailUser.latitude}, ${detailUser.longitude}`}</span>
                   <span className="ud-map-link">
                     Buka di Google Maps
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    <ExtIcon />
                   </span>
                 </a>
               ) : (
                 <div className="ud-map-card ud-map-card--empty" aria-label="Titik lahan belum diatur">
                   <span className="ud-map-pin" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <PinIcon />
                   </span>
                   <span className="ud-map-gps">Titik GPS belum diatur</span>
                 </div>

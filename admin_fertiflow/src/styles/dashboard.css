@@ -11,43 +11,75 @@ body {
 
 /* ---------- Tema ---------- */
 .app {
-  --bg: #dbeae2;
-  --sidebar: #edf5f1;
-  --topbar: #edf5f1;
+  --bg: #f3f9f6;
+  --bg-2: #e6f4ee;
+  --surface: #ffffff;
+  --sidebar: color-mix(in srgb, #ffffff 70%, #d1fae5);
+  --topbar: color-mix(in srgb, #ffffff 70%, #d1fae5);
   --card: #ffffff;
-  --line: #d3e3da;
-  --ink: #0b2e22;
-  --muted: #5b7168;
-  --green: #0a7a4c;
-  --green-soft: #d3f5e2;
-  --nav-ink: #3f5a4f;
-  --track: #eaf3ee;
-  --grid: #e3ece7;
+  --line: #d9ebe3;
+  --ink: #0f2a22;
+  --muted: #587067;
+  --green: #047857;
+  --green-strong: #047857;
+  --brand: #10b981;
+  --brand-strong: #047857;
+  --brand-soft: #d1fae5;
+  --green-soft: #d1fae5;
+  --nav-ink: #587067;
+  --track: #e6f4ee;
+  --grid: #d9ebe3;
   --green-line: #10b981;
   --blue-line: #0ea5e9;
+  --teal: #0aa5a5;
+  --sky: #0ea5e9;
+  --sky-soft: #e0f2fe;
+  --warn: #ea580c;
+  --warn-soft: #ffedd5;
+  --amber: #f59e0b;
+  --amber-soft: #fef3c7;
+  --violet: #8b5cf6;
   --pt-fill: #ffffff;
+  --on-brand: #ffffff;
   --danger: #dc2626;
   --danger-soft: #fee2e2;
-  --shadow: 0 8px 24px rgba(11, 46, 34, 0.12);
+  --shadow: 0 18px 50px -24px rgba(6, 78, 59, 0.35);
 }
 
 .app[data-theme="dark"] {
-  --bg: #0b1914;
-  --sidebar: #0f211a;
-  --topbar: #0f211a;
-  --card: #12281f;
-  --line: #1f3a2f;
-  --ink: #e6f3ec;
-  --muted: #8fa89c;
-  --green: #4ade9c;
-  --green-soft: #12402e;
-  --nav-ink: #a9c2b6;
-  --track: #0f211a;
-  --grid: #1c3329;
-  --pt-fill: #12281f;
+  --bg: #0a1613;
+  --bg-2: #0f201b;
+  --surface: #12261f;
+  --sidebar: color-mix(in srgb, #12261f 70%, #123a2e);
+  --topbar: color-mix(in srgb, #12261f 70%, #123a2e);
+  --card: #12261f;
+  --line: #1f3a31;
+  --ink: #e4f3ec;
+  --muted: #93ada3;
+  --green: #6ee7b7;
+  --green-strong: #6ee7b7;
+  --brand: #34d399;
+  --brand-strong: #6ee7b7;
+  --brand-soft: #123a2e;
+  --green-soft: #123a2e;
+  --nav-ink: #93ada3;
+  --track: #0f201b;
+  --grid: #1f3a31;
+  --green-line: #34d399;
+  --blue-line: #0284c7;
+  --teal: #2dd4bf;
+  --sky: #0284c7;
+  --sky-soft: #0c2a3a;
+  --warn: #fb923c;
+  --warn-soft: #3a2314;
+  --amber: #fbbf24;
+  --amber-soft: #3a2e10;
+  --violet: #a78bfa;
+  --pt-fill: #12261f;
+  --on-brand: #06281d;
   --danger: #f87171;
-  --danger-soft: #3b1515;
-  --shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --danger-soft: #3b1717;
+  --shadow: 0 18px 50px -24px rgba(0, 0, 0, 0.7);
 }
 
 .app {
@@ -122,16 +154,16 @@ button {
 }
 
 .nav-item:hover {
-  background: var(--green-soft);
+  background: var(--brand-soft);
 }
 
 .nav-item.is-active {
-  background: #cdf7e0;
-  color: var(--green);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
 }
 
 .app[data-theme="dark"] .nav-item.is-active {
-  background: var(--green-soft);
+  background: var(--brand-soft);
 }
 
 .nav-chevron {
@@ -159,13 +191,13 @@ button {
 }
 
 .nav-sub-item:hover {
-  background: var(--green-soft);
-  color: var(--green);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
 }
 
 .nav-sub-item.is-active {
-  background: var(--green-soft);
-  color: var(--green);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
   font-weight: 600;
 }
 
@@ -209,7 +241,7 @@ button {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #f5c76b;
+  background: var(--amber);
 }
 
 /* ---------- Topbar ---------- */
@@ -253,7 +285,7 @@ button {
 }
 
 .btn-outline:hover {
-  background: var(--green-soft);
+  background: var(--brand-soft);
 }
 
 .btn-icon {
@@ -318,13 +350,13 @@ button {
 }
 
 .stat--sky .stat-icon {
-  background: #e0f2fe;
-  color: #0369a1;
+  background: var(--sky-soft);
+  color: var(--sky);
 }
 
 .stat--green .stat-icon {
-  background: var(--green-soft);
-  color: var(--green);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
 }
 
 .stat--red .stat-icon {
@@ -333,15 +365,15 @@ button {
 }
 
 .app[data-theme="dark"] .stat--sky .stat-icon {
-  background: #0c3346;
-  color: #7dd3fc;
+  background: var(--sky-soft);
+  color: var(--sky);
 }
 
 .stat-link {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--green);
+  color: var(--brand-strong);
   font: inherit;
   font-weight: 600;
   text-decoration: underline;
@@ -429,9 +461,9 @@ button {
 }
 
 .segmented button.is-active {
-  background: var(--card);
-  color: var(--green);
-  box-shadow: 0 1px 2px rgba(11, 46, 34, 0.08);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  box-shadow: 0 1px 2px rgba(6, 78, 59, 0.08);
 }
 
 /* ---------- Grafik ---------- */
@@ -578,8 +610,8 @@ button {
   border-radius: 12px;
   display: grid;
   place-items: center;
-  background: var(--green-soft);
-  color: var(--green);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
   font-size: 13px;
   font-weight: 700;
 }
@@ -689,7 +721,7 @@ button {
       max(10px, env(safe-area-inset-left, 0px));
     background: var(--topbar);
     border-top: 1px solid var(--line);
-    box-shadow: 0 -8px 24px -14px rgba(11, 46, 34, 0.35);
+    box-shadow: 0 -8px 24px -14px rgba(6, 78, 59, 0.35);
   }
 
   .tabbar-item {
@@ -711,8 +743,8 @@ button {
   }
 
   .tabbar-item.is-active {
-    background: var(--green-soft);
-    color: var(--green);
+    background: var(--brand-soft);
+    color: var(--brand-strong);
   }
 
   .tabbar-item.is-active span {

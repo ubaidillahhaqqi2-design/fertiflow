@@ -3,6 +3,11 @@ import AdminLayout from "./AdminLayout";
 import { apiFetch } from "../lib/api";
 import "../styles/Pengguna.css";
 import "../styles/DataScanning.css";
+import {
+  IconDownload,
+  IconTrash,
+  IconClose,
+} from "../components/Icons.jsx";
 
 const PAGE_SIZE = 10;
 
@@ -138,47 +143,6 @@ const rowsInRange = (rows, range) => {
 };
 
 /* ------------------------------------------------------------------ */
-/*  Ikon                                                               */
-/* ------------------------------------------------------------------ */
-const Svg = ({ children, size = 18 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    {children}
-  </svg>
-);
-
-const IconDownload = () => (
-  <Svg size={16}>
-    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-    <polyline points="7 10 12 15 17 10" />
-    <line x1="12" y1="15" x2="12" y2="3" />
-  </Svg>
-);
-
-const IconTrash = ({ size = 16 }) => (
-  <Svg size={size}>
-    <path d="M4 7h16M10 11v6M14 11v6" />
-    <path d="M6 7l1 12.2a1.8 1.8 0 0 0 1.8 1.6h6.4a1.8 1.8 0 0 0 1.8-1.6L18 7" />
-    <path d="M9 7V4.5h6V7" />
-  </Svg>
-);
-
-const IconClose = () => (
-  <Svg size={20}>
-    <path d="M6 6l12 12M18 6L6 18" />
-  </Svg>
-);
-
-/* ------------------------------------------------------------------ */
 /*  Dialog (mengikuti gaya halaman Pengguna)                           */
 /* ------------------------------------------------------------------ */
 function Dialog({ label, titleId, onClose, children }) {
@@ -305,7 +269,7 @@ function EpochLineChart({ data, yMax, yTicks, series, formatValue }) {
               cy={getY(activePoint[item.key])}
               r="4.8"
               fill={item.color}
-              stroke="#ffffff"
+              stroke="var(--surface)"
               strokeWidth="1.5"
             />
           ))}
@@ -559,15 +523,15 @@ export default function DataScanning({ onNavigate, onLogout }) {
 
           <div className="chart-legend">
             <span>
-              <i className="dot" style={{ backgroundColor: "#0EA5E9" }} />
+              <i className="dot" style={{ backgroundColor: "var(--sky)" }} />
               Kotak (box)
             </span>
             <span>
-              <i className="dot" style={{ backgroundColor: "#8B5CF6" }} />
+              <i className="dot" style={{ backgroundColor: "var(--violet)" }} />
               Kelas (cls)
             </span>
             <span>
-              <i className="dot" style={{ backgroundColor: "#F59E0B" }} />
+              <i className="dot" style={{ backgroundColor: "var(--amber)" }} />
               Distribusi (dfl)
             </span>
           </div>
@@ -577,9 +541,9 @@ export default function DataScanning({ onNavigate, onLogout }) {
             yMax={3}
             yTicks={[0, 0.75, 1.5, 2.25, 3]}
             series={[
-              { key: "box", label: "Kotak (box)", color: "#0EA5E9" },
-              { key: "cls", label: "Kelas (cls)", color: "#8B5CF6" },
-              { key: "dfl", label: "Distribusi (dfl)", color: "#F59E0B" },
+              { key: "box", label: "Kotak (box)", color: "var(--sky)" },
+              { key: "cls", label: "Kelas (cls)", color: "var(--violet)" },
+              { key: "dfl", label: "Distribusi (dfl)", color: "var(--amber)" },
             ]}
             formatValue={(value) => value.toFixed(3)}
           />
@@ -596,19 +560,19 @@ export default function DataScanning({ onNavigate, onLogout }) {
 
           <div className="chart-legend">
             <span>
-              <i className="dot" style={{ backgroundColor: "#10B981" }} />
+              <i className="dot" style={{ backgroundColor: "var(--brand)" }} />
               mAP50
             </span>
             <span>
-              <i className="dot" style={{ backgroundColor: "#0D9488" }} />
+              <i className="dot" style={{ backgroundColor: "var(--teal)" }} />
               mAP50-95
             </span>
             <span>
-              <i className="dot" style={{ backgroundColor: "#EA580C" }} />
+              <i className="dot" style={{ backgroundColor: "var(--warn)" }} />
               Presisi
             </span>
             <span>
-              <i className="dot" style={{ backgroundColor: "#0EA5E9" }} />
+              <i className="dot" style={{ backgroundColor: "var(--sky)" }} />
               Sensitivitas
             </span>
           </div>
@@ -618,10 +582,10 @@ export default function DataScanning({ onNavigate, onLogout }) {
             yMax={1}
             yTicks={[0, 0.25, 0.5, 0.75, 1]}
             series={[
-              { key: "map50", label: "mAP50", color: "#10B981" },
-              { key: "map5095", label: "mAP50-95", color: "#0D9488" },
-              { key: "precision", label: "Presisi", color: "#EA580C" },
-              { key: "recall", label: "Sensitivitas", color: "#0EA5E9" },
+              { key: "map50", label: "mAP50", color: "var(--brand)" },
+              { key: "map5095", label: "mAP50-95", color: "var(--teal)" },
+              { key: "precision", label: "Presisi", color: "var(--warn)" },
+              { key: "recall", label: "Sensitivitas", color: "var(--sky)" },
             ]}
             formatValue={(value) => `${(value * 100).toFixed(1)}%`}
           />
@@ -694,11 +658,11 @@ export default function DataScanning({ onNavigate, onLogout }) {
 
         <div className="chart-legend scan-legend">
           <span>
-            <i className="dot" style={{ backgroundColor: "#EA580C" }} />
+            <i className="dot" style={{ backgroundColor: "var(--warn)" }} />
             Ditemukan masalah
           </span>
           <span>
-            <i className="dot" style={{ backgroundColor: "#10B981" }} />
+            <i className="dot" style={{ backgroundColor: "var(--brand)" }} />
             Tidak ditemukan masalah (Sehat)
           </span>
         </div>

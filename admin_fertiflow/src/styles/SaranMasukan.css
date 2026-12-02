@@ -43,30 +43,30 @@
 }
 
 .badge-unread {
-  background: #feecdc;
-  color: #c2410c;
+  background: var(--warn-soft);
+  color: var(--warn);
 }
 
 .badge-unread .sm-status-dot {
-  background: #ea580c;
+  background: var(--warn);
 }
 
 .badge-read {
-  background: #e2ebe6;
-  color: #4b5e54;
+  background: var(--bg);
+  color: var(--muted);
 }
 
 .badge-read .sm-status-dot {
-  background: #6b7f74;
+  background: var(--muted);
 }
 
 .badge-replied {
-  background: #dcfce7;
-  color: #0a7b4b;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
 }
 
 .badge-replied .sm-status-dot {
-  background: #10b981;
+  background: var(--brand);
 }
 
 /* ---------- Tombol aksi baris ---------- */
@@ -84,12 +84,12 @@
 }
 
 .sm-row-btn:hover {
-  background: var(--green-soft);
-  color: var(--green);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
 }
 
 .sm-row-btn:focus-visible {
-  outline: 3px solid rgba(18, 184, 134, 0.4);
+  outline: 3px solid color-mix(in srgb, var(--brand) 40%, transparent);
   outline-offset: 2px;
 }
 
@@ -102,7 +102,7 @@
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(24, 42, 34, 0.48);
+  background: var(--scrim);
 }
 
 .sm-modal {
@@ -114,7 +114,7 @@
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 22px;
-  box-shadow: 0 20px 45px rgba(10, 30, 20, 0.22);
+  box-shadow: var(--sh-2);
 }
 
 .sm-modal-top {
@@ -131,7 +131,7 @@
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.06em;
-  color: var(--green);
+  color: var(--brand-strong);
 }
 
 .sm-modal-title {
@@ -156,8 +156,8 @@
 }
 
 .sm-modal-close:hover {
-  background: var(--green-soft);
-  color: var(--green);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
 }
 
 .sm-detail-sender {
@@ -213,7 +213,7 @@
 }
 
 .sm-reply-form textarea:focus {
-  border-color: var(--green);
+  border-color: var(--brand);
 }
 
 .sm-modal-footer {
@@ -241,8 +241,8 @@
   padding: 0 16px;
   border: 0;
   border-radius: 12px;
-  background: #0a7b4b;
-  color: #fff;
+  background: linear-gradient(120deg, var(--brand), var(--teal));
+  color: var(--on-brand);
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -250,7 +250,7 @@
 }
 
 .sm-btn-primary:hover {
-  background: #08643d;
+  filter: brightness(1.05);
 }
 
 /* TOAST */
@@ -266,39 +266,39 @@
   color: var(--card);
   font-size: 13.5px;
   font-weight: 600;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  box-shadow: var(--sh-2);
 }
 
 /* Dark mode */
 .app[data-theme="dark"] .badge-unread {
-  background: #3a2410;
-  color: #fb923c;
+  background: var(--warn-soft);
+  color: var(--warn);
 }
 
 .app[data-theme="dark"] .badge-unread .sm-status-dot {
-  background: #fb923c;
+  background: var(--warn);
 }
 
 .app[data-theme="dark"] .badge-read {
-  background: #1f342a;
-  color: #a9c2b6;
+  background: var(--bg);
+  color: var(--muted);
 }
 
 .app[data-theme="dark"] .badge-read .sm-status-dot {
-  background: #a9c2b6;
+  background: var(--muted);
 }
 
 .app[data-theme="dark"] .badge-replied {
-  background: #123b2a;
-  color: #4ade9c;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
 }
 
 .app[data-theme="dark"] .badge-replied .sm-status-dot {
-  background: #4ade9c;
+  background: var(--brand);
 }
 
 .app[data-theme="dark"] .sm-modal {
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--sh-2);
 }
 
 /* Responsive */
