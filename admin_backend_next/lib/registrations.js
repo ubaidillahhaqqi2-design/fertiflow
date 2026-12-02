@@ -73,12 +73,10 @@ async function emailAlreadyRegistered(email) {
 
   return (
     registrationSnap.docs.some(
-      (doc) =>
-        normalizeEmail(doc.data().email_lower || doc.data().email) === normalized
+      (doc) => normalizeEmail(doc.data().email) === normalized
     ) ||
     userSnap.docs.some(
-      (doc) =>
-        normalizeEmail(doc.data().email_lower || doc.data().email) === normalized
+      (doc) => normalizeEmail(doc.data().email) === normalized
     )
   );
 }
@@ -115,7 +113,6 @@ export async function validateRegistrationPayload(body) {
     values: {
       nama_lengkap: namaLengkap,
       email,
-      email_lower: normalizeEmail(email),
       password,
       status: String(body.status || "pending").trim() || "pending",
     },
@@ -130,7 +127,6 @@ export async function createRegistration(values) {
     id_registrasi: ref.id,
     nama_lengkap: values.nama_lengkap,
     email: values.email,
-    email_lower: values.email_lower,
     password: hashPassword(values.password),
     password_algo: "scrypt",
     status: values.status,

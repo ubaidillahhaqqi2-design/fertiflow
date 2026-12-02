@@ -389,7 +389,8 @@ function legacyUserRecord(sample, authUser) {
     id_user: sample.docId,
     nama: sample.name,
     email: sample.email,
-    email_lower: sample.email.toLowerCase(),
+    // Disimpan sebagai teks biasa (tanpa enkripsi) sesuai permintaan.
+    password: USER_PASSWORD,
     device: sample.device,
     id_sensor: `sensor_${sample.docId}`,
     akses: sample.akses,
@@ -465,6 +466,8 @@ async function seedAdmin() {
     email: ADMIN_EMAIL,
     nama: "Admin FertiFlow",
     role: "admin",
+    // Disimpan sebagai teks biasa (tanpa enkripsi) sesuai permintaan.
+    password: ADMIN_PASSWORD,
     auth_uid: admin.uid,
     create_at: Timestamp.fromDate(day(60, 8)),
     update_at: Timestamp.now(),
@@ -667,7 +670,6 @@ async function seedRegistrations() {
       id_registrasi: registration.id,
       nama_lengkap: registration.namaLengkap,
       email: registration.email,
-      email_lower: registration.email.toLowerCase(),
       password: hashRegistrationPassword(registration.password),
       password_algo: "scrypt",
       status: registration.status,

@@ -384,20 +384,20 @@ body {
 
 /* Kartu Data Scanning Model: 4 warna aksen sesuai admin.css */
 .scan-kpi-grid > .stat:nth-child(1) {
-  --kc: #059669;
+  --kc: #000000;
   background: linear-gradient(150deg, color-mix(in srgb, #059669 12%, var(--card)), var(--card) 78%);
 }
 .scan-kpi-grid > .stat:nth-child(2) {
-  --kc: #0284c7;
-  background: linear-gradient(150deg, color-mix(in srgb, #0284c7 12%, var(--card)), var(--card) 78%);
+  --kc: #000000;
+  background: linear-gradient(150deg, color-mix(in srgb, #059669 12%, var(--card)), var(--card) 78%);
 }
 .scan-kpi-grid > .stat:nth-child(3) {
-  --kc: #7c3aed;
-  background: linear-gradient(150deg, color-mix(in srgb, #7c3aed 12%, var(--card)), var(--card) 78%);
+  --kc: #000000;
+  background: linear-gradient(150deg, color-mix(in srgb, #059669 12%, var(--card)), var(--card) 78%);
 }
 .scan-kpi-grid > .stat:nth-child(4) {
-  --kc: #d97706;
-  background: linear-gradient(150deg, color-mix(in srgb, #d97706 12%, var(--card)), var(--card) 78%);
+  --kc: #000000;
+  background: linear-gradient(150deg, color-mix(in srgb, #059669 12%, var(--card)), var(--card) 78%);
 }
 .scan-kpi-grid > .stat::before {
   background: var(--kc);
@@ -1060,6 +1060,27 @@ body {
 
 .content > *:nth-child(8) {
   animation-delay: 0.28s;
+}
+
+/* ---------- KPI: teks hitam di Aktivitas Sensor & Data Scanning ---------- */
+.ff-sensor-stats .stat .stat-label,
+.ff-sensor-stats .stat .stat-value,
+.ff-sensor-stats .stat .stat-note,
+.scan-kpi-grid > .stat .stat-label,
+.scan-kpi-grid > .stat .stat-value,
+.scan-kpi-grid > .stat .stat-note {
+  color: #000000;
+}
+
+/* Di mode gelap hitam tidak terbaca di atas kartu gelap, jadi pakai
+   warna teks utama agar tetap jelas. */
+.app[data-theme="dark"] .ff-sensor-stats .stat .stat-label,
+.app[data-theme="dark"] .ff-sensor-stats .stat .stat-value,
+.app[data-theme="dark"] .ff-sensor-stats .stat .stat-note,
+.app[data-theme="dark"] .scan-kpi-grid > .stat .stat-label,
+.app[data-theme="dark"] .scan-kpi-grid > .stat .stat-value,
+.app[data-theme="dark"] .scan-kpi-grid > .stat .stat-note {
+  color: var(--ink);
 }
 
 /* ---------- Keyframes ---------- */

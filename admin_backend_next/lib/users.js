@@ -32,6 +32,11 @@ const USERS = "users";
 const TRASH_USERS = "riwayat_hapus_pengguna";
 const RETENTION_DAYS = 30;
 
+// Password default saat admin menambahkan pengguna baru. Nilai ini juga
+// disimpan sebagai teks biasa di field `password` dokumen `users` sesuai
+// permintaan (tanpa enkripsi/hash).
+export const DEFAULT_USER_PASSWORD = "password123";
+
 const toBool = (value, fallback) => {
   if (value === undefined || value === null) return fallback;
   if (typeof value === "string") return value.toLowerCase() === "true";
@@ -291,7 +296,6 @@ export async function validateUserPayload(body, { excludeId = null } = {}) {
     values: {
       name,
       email,
-      emailLower: normalizeEmail(email),
       device: device || null,
       akses: toBool(body.akses, true),
       send_invite: toBool(body.send_invite, false),
@@ -314,7 +318,7 @@ export async function createUserRecord(values) {
   try {
     authUser = await auth.createUser({
       email: values.email,
-      password: "password123",
+      password: DEFAULT_USER_PASSWORD,
       displayName: values.name,
       disabled: !values.akses,
     });
@@ -340,7 +344,8 @@ export async function createUserRecord(values) {
       id_user: id,
       nama: values.name,
       email: values.email,
-      email_lower: values.emailLower,
+      // Disimpan sebagai teks biasa (tanpa enkripsi) sesuai permintaan.
+      password: DEFAULT_USER_PASSWORD,
       device: values.device,
       id_sensor: values.device ? `sensor_${id}` : null,
       akses: values.akses,

@@ -190,8 +190,20 @@ Frontend sudah mengirim token ini otomatis lewat `src/lib/api.js`.
   setelah 30 hari.
 - Hapus satu data scanning memindahkan datanya ke
   `riwayat_hapus_data_scanning`.
-- Password tidak disimpan di Firestore. Collection `admin`/`users` hanya
-  menyimpan profil dan `auth_uid`; login tetap memakai Firebase Auth.
+- **Peringatan keamanan:** collection `admin` dan `users` sekarang menyimpan
+  field `password` sebagai **teks biasa (tanpa enkripsi/hash)** sesuai
+  permintaan. Siapa pun yang bisa membaca dokumen tersebut (admin, atau
+  pengguna yang membaca dokumennya sendiri lewat rules `users`) bisa melihat
+  password. Gunakan hanya untuk kebutuhan internal/development, dan jangan
+  pakai di produksi publik. Login admin tetap memakai Firebase Auth; field ini
+  hanya salinan untuk keperluan administrasi.
+  - Pengguna baru dari halaman admin memakai password default
+    `password123` (`DEFAULT_USER_PASSWORD` di `lib/users.js`).
+  - Seed admin memakai `ADMIN_PASSWORD` (default `password123`), seed user
+    memakai `SEED_USER_PASSWORD` (default `password123`).
+  - Untuk mengisi field pada data lama, jalankan
+    `npm run backfill:passwords` (opsi `--admin-password=...`,
+    `--user-password=...`, `--force`, `--dry-run`).
 - Saran & Masukan membaca collection `saran` (pesan dari landing page).
   Isi `saran` **read-only** dan tidak pernah diubah/dihapus oleh admin.
   Status baca dan tanggapan admin disimpan terpisah di collection

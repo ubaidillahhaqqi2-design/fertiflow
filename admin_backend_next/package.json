@@ -7,7 +7,8 @@
     "dev": "next dev -p 3001",
     "start": "next start -p 3001",
     "seed": "node scripts/seed.mjs",
-    "migrate:lands": "node scripts/migrate-lands.mjs"
+    "migrate:lands": "node scripts/migrate-lands.mjs",
+    "backfill:passwords": "node scripts/backfill-passwords.mjs"
   },
   "dependencies": {
     "firebase-admin": "^14.5.1",
